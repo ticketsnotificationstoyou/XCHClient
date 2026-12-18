@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCH2 Client — Support</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--secondary:#636366;--accent:#0b7d73;--blue:#0066cc;--line:#e5e5ea;--red:#c62828;--green:#147d45;--orange:#c25e00}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.container{max-width:780px;margin:auto;padding:20px 16px 60px}
+header{text-align:center;padding:20px 0 5px}
+.logo{width:90px;height:90px;margin:auto}
+.logo img{display:block;width:90px;height:90px;border-radius:22px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.fallback{display:none;width:90px;height:90px;align-items:center;justify-content:center;background:linear-gradient(145deg,#0a1630,#12305e);color:#fff;font-size:24px;font-weight:700;letter-spacing:1px;border-radius:22px}
+h1{font-size:32px;line-height:1.2;margin:15px 0 5px;letter-spacing:-.7px}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px;letter-spacing:-.4px}
+h3{font-size:18px;margin:20px 0 6px}
+p{margin:8px 0 14px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--line);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:var(--line);padding:12px 14px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.45}
+pre code{background:none;padding:0}
+.card{background:var(--card);border-radius:20px;padding:24px;margin:16px 0}
+.subtitle,.secondary{color:var(--secondary);font-size:15px}
+.center{text-align:center}
+.lang{display:flex;justify-content:center;gap:4px;margin:15px auto;background:var(--line);padding:4px;border-radius:12px;width:fit-content}
+.lang button{padding:7px 24px;border:none;background:transparent;color:var(--text);font-size:15px;border-radius:9px;cursor:pointer}
+.lang button.active{background:var(--card);box-shadow:0 1px 4px #0002}
+.step{display:flex;align-items:flex-start;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.step:last-of-type{border:none}
+.number{display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:600;font-size:15px;width:30px;height:30px;border-radius:50%;flex-shrink:0}
+.step strong,.row strong{display:block;margin-bottom:3px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:none}
+.safe{border-left:4px solid var(--green)}.safe h2{color:var(--green)}
+.warning{border-left:4px solid var(--red)}.warning h2{color:var(--red)}
+.note{border-left:4px solid var(--orange)}
+ul,ol{padding-left:23px}li{margin:8px 0}
+.contact{display:inline-block;background:var(--accent);color:#fff;padding:12px 24px;border-radius:13px;font-weight:600;margin:10px 0;overflow-wrap:anywhere;max-width:100%}
+.contact:hover{text-decoration:none;opacity:.9}
+footer{text-align:center;font-size:14px;color:var(--secondary);padding:15px}
+[hidden]{display:none!important}
+@media(max-width:500px){.card{padding:18px}body{font-size:16px}h1{font-size:28px}h2{font-size:21px}}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--secondary:#aeaeb2;--accent:#2ec4b6;--blue:#64adff;--line:#38383a;--red:#ff6961;--green:#30d158;--orange:#ff9f0a}.contact{color:#00201d}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">
+<img src="icon.png" alt="XCH2 Client" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+<span class="fallback">XCH2</span>
+</div>
+<h1>XCH2 Client</h1>
+<div class="lang">
+<button id="btn-ru" onclick="setLang('ru')">RU</button>
+<button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+</header>
+
+<main id="ru" lang="ru">
+<section class="card">
+<h2>Свой VPN-сервер на вашем iPhone</h2>
+<p>XCH2 Client подключает iPhone и iPad к вашему собственному серверу XCH2 — личному VPN, который принадлежит вам, а не VPN-компании.</p>
+<p>В приложении нет VPN-сервиса, и ваш трафик не идёт через наши серверы. Сервер вы ставите сами одной командой или получаете ссылку от того, кто держит сервер для вас: от компании, семьи, друга.</p>
+<p><strong>XCH2 — наш собственный протокол.</strong> В приложении нет чужих VPN-протоколов и сторонних VPN-библиотек. Трафик идёт внутри обычного HTTPS, поэтому XCH2 надёжно работает и в сложных сетевых условиях.</p>
+</section>
+
+<section class="card">
+<h2>Как начать пользоваться</h2>
+<div class="step"><span class="number">1</span><div>
+<strong>Получите ссылку на сервер</strong>
+Установите свой сервер (см. ниже) или попросите ссылку у владельца сервера. Ссылка начинается с <code>xch2://</code>; её также можно передать QR-кодом.
+</div></div>
+<div class="step"><span class="number">2</span><div>
+<strong>Добавьте сервер</strong>
+Откройте ссылку на iPhone — она откроется в XCH2 Client. Или в приложении нажмите «Добавить сервер» и вставьте ссылку, отсканируйте QR-код камерой, выберите фото с QR-кодом или файл.
+</div></div>
+<div class="step"><span class="number">3</span><div>
+<strong>Подключитесь</strong>
+Нажмите круг на главном экране. В первый раз iOS попросит разрешить добавление конфигурации VPN — нажмите «Разрешить».
+</div></div>
+<div class="step"><span class="number">4</span><div>
+<strong>Готово</strong>
+Круг станет бирюзовым, под ним появится «Подключено». Внизу экрана видны сервер, флаг страны выхода и время отклика.
+</div></div>
+</section>
+
+<section class="card">
+<h2>Свой сервер</h2>
+<p>Программа XCH2 Server бесплатна. Понадобятся:</p>
+<ul>
+<li>VPS с Ubuntu 22.04+ или Debian 12+, публичным IPv4-адресом и виртуализацией KVM;</li>
+<li>домен или бесплатный поддомен (например, DuckDNS), направленный на адрес сервера;</li>
+<li>свободный порт 443 (если на нём уже сайт, установщик предложит другой порт).</li>
+</ul>
+<p>Подключитесь к серверу по SSH и выполните:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/ticketsnotificationstoyou/xch2-server/main/install.sh -o install.sh
+sudo bash install.sh</code></pre>
+<p>Установщик спросит домен, сам получит сертификат и в конце покажет QR-код и ссылку для приложения. Подробные инструкции — <a href="https://github.com/ticketsnotificationstoyou/xch2-server" target="_blank" rel="noopener noreferrer">на GitHub</a>: с нуля, без опыта, примерно за 15 минут.</p>
+<h3>Ссылки для других людей</h3>
+<pre><code>sudo xch2 add anna                   # новая ссылка и QR-код
+sudo xch2 add ivan --days 30         # ссылка на 30 дней
+sudo xch2 add family --devices 5     # до 5 устройств одновременно
+sudo xch2 extend ivan --days 30      # продлить
+sudo xch2 list                       # срок, устройства, трафик
+sudo xch2 remove ivan                # отключить сразу</code></pre>
+<p>Одна ссылка работает сразу на нескольких устройствах (по умолчанию на трёх). У каждой ссылки свой ключ, поэтому отключение одной не затрагивает остальные.</p>
+</section>
+
+<section class="card">
+<h2>Несколько серверов</h2>
+<div class="row"><strong>Список серверов</strong>Нажмите на название сервера внизу главного экрана.</div>
+<div class="row"><strong>Флаг и время отклика</strong>Страна выхода и задержка видны у каждого сервера. Потяните список вниз, чтобы проверить заново.</div>
+<div class="row"><strong>Свайп вправо</strong>Использовать этот сервер.</div>
+<div class="row"><strong>Свайп влево</strong>Переименовать или удалить.</div>
+<div class="row"><strong>Нажатие</strong>Подробности: адрес, порт, IP, страна, время отклика и срок действия ссылки.</div>
+<p class="secondary">Если добавить ссылку, которая уже есть в списке, приложение сообщит «Уже добавлен» и не создаст копию.</p>
+</section>
+
+<section class="card">
+<h2>Открывать без VPN</h2>
+<p>В настройках выберите одну страну — сайты и службы этой страны будут открываться напрямую, а весь остальной трафик пойдёт через ваш сервер. Пока режим включён, вокруг кнопки пульсирует оранжевое кольцо, а справа внизу виден значок раздвоенной стрелки.</p>
+<p class="secondary">Списки сетей обновляются автоматически. Режим работает для IPv4 и применяется при следующем подключении.</p>
+</section>
+
+<section class="card">
+<h2>Срок действия ссылки</h2>
+<p>Владелец сервера может выдать ссылку на определённый срок. Срок виден под сервером на главном экране; за три дня до окончания он становится оранжевым. Когда срок закончится, VPN отключится и приложение сообщит причину. Чтобы продлить доступ, обратитесь к владельцу сервера — ссылка останется прежней.</p>
+</section>
+
+<section class="card safe">
+<h2>Стабильное соединение</h2>
+<p>При переходе между Wi-Fi и мобильной сетью, при смене вышки или короткой потере связи приложение возвращается в ту же сессию за несколько секунд, не выключая VPN. Пока сети нет совсем, трафик ждёт внутри туннеля.</p>
+</section>
+
+<section class="card">
+<h2>Если что-то не работает</h2>
+<div class="row"><strong>Не подключается</strong>Проверьте, что сервер работает: на сервере выполните <code>sudo xch2 status</code>. Домен должен указывать на адрес сервера, порт должен быть открыт у хостинга.</div>
+<div class="row"><strong>«Ключ не принят»</strong>Ссылку удалили на сервере. Попросите новую ссылку у владельца сервера.</div>
+<div class="row"><strong>«Срок ссылки закончился»</strong>Попросите владельца сервера продлить ссылку.</div>
+<div class="row"><strong>Отключается само</strong>Возможно, этой ссылкой пользуется больше устройств, чем разрешено: устройства вытесняют друг друга. Попросите отдельную ссылку или больше устройств.</div>
+<div class="row"><strong>Медленно</strong>Скорость зависит от сервера и расстояния до него. Попробуйте сервер ближе к вам — смотрите время отклика в списке.</div>
+<div class="row"><strong>Mac и Симулятор</strong>Приложение работает на iPhone и iPad.</div>
+</section>
+
+<section class="card">
+<h2>Настройки приложения</h2>
+<p>Нажмите значок шестерёнки на главном экране.</p>
+<div class="row"><strong>Оформление</strong>Как в системе, светлое или тёмное.</div>
+<div class="row"><strong>Язык</strong>Как в системе или один из 14 языков.</div>
+<div class="row"><strong>Открывать без VPN</strong>Выбор страны, сайты которой открываются напрямую.</div>
+</section>
+
+<section class="card">
+<h2>Принцип шифрования</h2>
+<p>Ключ сеанса создаётся заново при каждом подключении: обмен ключами X25519, вывод ключей HKDF, шифрование ChaCha20-Poly1305 с проверкой подлинности каждого пакета. Пакеты передаются внутри HTTPS и WebSocket. Без ключа ссылки сервер показывает посетителю обычную веб-страницу.</p>
+<p>Приложение использует только системные средства Apple: NetworkExtension, CryptoKit и URLSession. Ключи серверов хранятся в Связке ключей iOS только на этом устройстве.</p>
+</section>
+
+<section class="card warning">
+<h2>Берегите ссылку</h2>
+<p>Ссылка и QR-код содержат ключ доступа к серверу. <strong>Не публикуйте их и не отправляйте в поддержку.</strong> Если ссылка попала к посторонним, удалите её на сервере и создайте новую.</p>
+</section>
+
+<section class="card center">
+<h2>Поддержка</h2>
+<p>Мы ответим на вопросы о приложении и программе сервера.</p>
+<a class="contact" href="mailto:tunnelletter@gmail.com">Связаться с разработчиком</a>
+</section>
+<footer>
+<a href="privacy-policy.html?lang=ru">Политика конфиденциальности</a>
+<p>© 2026 XCH2 Client</p>
+</footer>
+</main>
+
+<main id="en" lang="en" hidden>
+<section class="card">
+<h2>Your own VPN server on your iPhone</h2>
+<p>XCH2 Client connects your iPhone and iPad to your own XCH2 server — a private VPN that belongs to you, not to a VPN company.</p>
+<p>The app includes no VPN service, and your traffic does not go through our servers. You install a server yourself with one command, or get a link from someone who runs a server for you — your company, your family, a friend.</p>
+<p><strong>XCH2 is our own protocol.</strong> The app contains no existing VPN protocols or third-party VPN libraries. Traffic travels inside ordinary HTTPS, so XCH2 stays reliable even in difficult network conditions.</p>
+</section>
+
+<section class="card">
+<h2>Getting started</h2>
+<div class="step"><span class="number">1</span><div>
+<strong>Get a server link</strong>
+Install your own server (see below) or ask the server owner for a link. The link starts with <code>xch2://</code> and can also be shared as a QR code.
+</div></div>
+<div class="step"><span class="number">2</span><div>
+<strong>Add the server</strong>
+Open the link on your iPhone and it opens in XCH2 Client. Or tap Add server in the app and paste the link, scan the QR code with the camera, or pick a photo or file with the QR code.
+</div></div>
+<div class="step"><span class="number">3</span><div>
+<strong>Connect</strong>
+Tap the circle on the main screen. The first time, iOS asks to allow adding a VPN configuration — tap Allow.
+</div></div>
+<div class="step"><span class="number">4</span><div>
+<strong>Done</strong>
+The circle turns turquoise and shows Connected. The bottom of the screen shows the server, the exit country flag and the response time.
+</div></div>
+</section>
+
+<section class="card">
+<h2>Your own server</h2>
+<p>The XCH2 Server software is free. You need:</p>
+<ul>
+<li>a VPS with Ubuntu 22.04+ or Debian 12+, a public IPv4 address and KVM virtualization;</li>
+<li>a domain or a free subdomain (for example, DuckDNS) pointing to the server’s address;</li>
+<li>a free port 443 (if a website already uses it, the installer offers another port).</li>
+</ul>
+<p>Connect to the server over SSH and run:</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/ticketsnotificationstoyou/xch2-server/main/install.sh -o install.sh
+sudo bash install.sh</code></pre>
+<p>The installer asks for the domain, gets a certificate by itself and finally shows a QR code and a link for the app. Step-by-step guides are <a href="https://github.com/ticketsnotificationstoyou/xch2-server" target="_blank" rel="noopener noreferrer">on GitHub</a>: from scratch, no experience needed, about 15 minutes.</p>
+<h3>Links for other people</h3>
+<pre><code>sudo xch2 add anna                   # new link and QR code
+sudo xch2 add ivan --days 30         # a link for 30 days
+sudo xch2 add family --devices 5     # up to 5 devices at once
+sudo xch2 extend ivan --days 30      # extend
+sudo xch2 list                       # term, devices, traffic
+sudo xch2 remove ivan                # turn off at once</code></pre>
+<p>One link works on several devices at once (three by default). Each link has its own key, so turning one off does not affect the others.</p>
+</section>
+
+<section class="card">
+<h2>Several servers</h2>
+<div class="row"><strong>Server list</strong>Tap the server name at the bottom of the main screen.</div>
+<div class="row"><strong>Flag and response time</strong>Each server shows its exit country and latency. Pull the list down to check again.</div>
+<div class="row"><strong>Swipe right</strong>Use this server.</div>
+<div class="row"><strong>Swipe left</strong>Rename or delete.</div>
+<div class="row"><strong>Tap</strong>Details: address, port, IP, country, response time and link term.</div>
+<p class="secondary">If you add a link that is already in the list, the app says Already added and does not create a copy.</p>
+</section>
+
+<section class="card">
+<h2>Open without VPN</h2>
+<p>In Settings, choose one country: its websites and services open directly, while all other traffic goes through your server. While this is on, an orange ring pulses around the button and a split-arrow badge appears at its lower right.</p>
+<p class="secondary">Network lists update automatically. The mode works for IPv4 and applies from the next connection.</p>
+</section>
+
+<section class="card">
+<h2>Link term</h2>
+<p>A server owner can give a link for a limited time. The term is shown under the server on the main screen and turns orange three days before it ends. When it ends, the VPN turns off and the app shows why. To extend access, contact the server owner — the link stays the same.</p>
+</section>
+
+<section class="card safe">
+<h2>Stable connection</h2>
+<p>When you switch between Wi-Fi and cellular, move to another cell tower or briefly lose signal, the app returns to the same session within seconds without turning the VPN off. While there is no network at all, traffic waits inside the tunnel.</p>
+</section>
+
+<section class="card">
+<h2>Troubleshooting</h2>
+<div class="row"><strong>Cannot connect</strong>Check that the server is running: run <code>sudo xch2 status</code> on the server. The domain must point to the server’s address, and the port must be open at your hosting provider.</div>
+<div class="row"><strong>Key not accepted</strong>The link was removed on the server. Ask the server owner for a new one.</div>
+<div class="row"><strong>Link expired</strong>Ask the server owner to extend the link.</div>
+<div class="row"><strong>Disconnects by itself</strong>The link may be used on more devices than allowed, and the devices push each other off. Ask for a separate link or more devices.</div>
+<div class="row"><strong>Slow</strong>Speed depends on the server and the distance to it. Try a server closer to you — see the response time in the list.</div>
+<div class="row"><strong>Mac and Simulator</strong>The app works on iPhone and iPad.</div>
+</section>
+
+<section class="card">
+<h2>App settings</h2>
+<p>Tap the gear icon on the main screen.</p>
+<div class="row"><strong>Appearance</strong>System, light or dark.</div>
+<div class="row"><strong>Language</strong>System or one of 14 languages.</div>
+<div class="row"><strong>Open without VPN</strong>Choose the country whose sites open directly.</div>
+</section>
+
+<section class="card">
+<h2>Encryption principles</h2>
+<p>A new session key is created for every connection: X25519 key exchange, HKDF key derivation and ChaCha20-Poly1305 encryption with authentication of every packet. Packets travel inside HTTPS and WebSocket. Without the key from a link, the server shows a visitor an ordinary web page.</p>
+<p>The app uses only Apple system frameworks: NetworkExtension, CryptoKit and URLSession. Server keys are stored in the iOS Keychain on this device only.</p>
+</section>
+
+<section class="card warning">
+<h2>Keep your link private</h2>
+<p>A link and its QR code contain the key to the server. <strong>Do not publish them or send them to support.</strong> If a link has been exposed, remove it on the server and create a new one.</p>
+</section>
+
+<section class="card center">
+<h2>Support</h2>
+<p>We answer questions about the app and the server software.</p>
+<a class="contact" href="mailto:tunnelletter@gmail.com">Contact the Developer</a>
+</section>
+<footer>
+<a href="privacy-policy.html?lang=en">Privacy Policy</a>
+<p>© 2026 XCH2 Client</p>
+</footer>
+</main>
+
+</div>
+<script>
+function setLang(lang){
+if(lang!=="ru"&&lang!=="en")lang="en";
+document.documentElement.lang=lang;
+document.getElementById("ru").hidden=lang!=="ru";
+document.getElementById("en").hidden=lang!=="en";
+document.getElementById("btn-ru").classList.toggle("active",lang==="ru");
+document.getElementById("btn-en").classList.toggle("active",lang==="en");
+document.title=lang==="ru"?"XCH2 Client — Поддержка":"XCH2 Client — Support";
+}
+const selected=new URLSearchParams(location.search).get("lang");
+setLang(selected||(navigator.language.startsWith("ru")?"ru":"en"));
+</script>
+</body>
+</html>
